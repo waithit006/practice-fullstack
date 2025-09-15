@@ -31,7 +31,7 @@ describe('ToDo List', () => {
     });
 
     await waitFor(() => {
-      const todoItem = screen.getByText('New Task');
+      const todoItem = within(screen.getByRole('list')).getByText('New Task');
       expect(todoItem).toBeInTheDocument();
     });
   });

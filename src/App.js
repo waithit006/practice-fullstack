@@ -18,44 +18,27 @@ export default function App() {
   const editInputRef = useRef(null);
 
   const addTodo = () => {
-    const t = text.trim();
-    if (!t) return;
-    setTodos(prev => [...prev, { id: uuidv4(), text: t, done: false }]);
-    setText('');
+
   };
 
   const toggleDone = (id) => {
-    setTodos(prev => prev.map(td => td.id === id ? { ...td, done: !td.done } : td));
+
   };
 
   const deleteTodo = (id) => {
-    setTodos(prev => prev.filter(td => td.id !== id));
-    if (editingId === id) {
-      setEditingId(null);
-      setEditingText('');
-    }
+
   };
 
   const startEdit = (id, currentText) => {
-    setEditingId(id);
-    setEditingText(currentText);
-    setTimeout(() => editInputRef.current?.focus(), 0);
+
   };
 
   const cancelEdit = () => {
-    setEditingId(null);
-    setEditingText('');
+
   };
 
   const saveEdit = () => {
-    const t = editingText.trim();
-    if (!t) {
-      cancelEdit();
-      return;
-    }
-    setTodos(prev => prev.map(td => td.id === editingId ? { ...td, text: t } : td));
-    setEditingId(null);
-    setEditingText('');
+ 
   };
 
   return (
@@ -70,7 +53,7 @@ export default function App() {
           name="add-task"
           fullWidth
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          // onChange={}
           onKeyDown={(e) => { if (e.key === 'Enter') addTodo(); }}
         />
         <Button variant="contained" onClick={addTodo}>
